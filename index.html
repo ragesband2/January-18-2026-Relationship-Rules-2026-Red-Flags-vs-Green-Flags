@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Relationship Rules 2026: Red Flags vs Green Flags</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+        
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: #fff;
+            margin: 0;
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #e94560;
+            margin-bottom: 30px;
+            text-shadow: 0 0 10px rgba(233, 69, 96, 0.7);
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(233, 69, 96, 0.7); }
+            to { text-shadow: 0 0 20px rgba(233, 69, 96, 0.9), 0 0 30px rgba(233, 69, 96, 0.5); }
+        }
+        
+        .table-container {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .flags-table {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .flags-table h2 {
+            text-align: center;
+            margin-top: 0;
+            padding-bottom: 10px;
+            border-bottom: 2px solid;
+        }
+        
+        .red-flags h2 {
+            color: #e94560;
+        }
+        
+        .green-flags h2 {
+            color: #0fbcf9;
+        }
+        
+        .flag-item {
+            padding: 10px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .flag-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .red-flags .flag-item {
+            background: rgba(233, 69, 96, 0.1);
+            border-left: 4px solid #e94560;
+        }
+        
+        .green-flags .flag-item {
+            background: rgba(15, 188, 249, 0.1);
+            border-left: 4px solid #0fbcf9;
+        }
+        
+        .flag-item:active {
+            animation: hue-saturation 2s ease;
+        }
+        
+        @keyframes hue-saturation {
+            0% { filter: hue-rotate(0deg) saturate(100%); }
+            50% { filter: hue-rotate(180deg) saturate(200%); }
+            100% { filter: hue-rotate(360deg) saturate(100%); }
+        }
+        
+        .picture-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+        
+        .picture-item {
+            height: 200px;
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .picture-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+        }
+        
+        .picture-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 2s ease;
+        }
+        
+        .picture-item:active img {
+            animation: hue-saturation-glow 2s ease;
+        }
+        
+        @keyframes hue-saturation-glow {
+            0% { filter: hue-rotate(0deg) saturate(100%) brightness(1); }
+            25% { filter: hue-rotate(90deg) saturate(150%) brightness(1.2); }
+            50% { filter: hue-rotate(180deg) saturate(200%) brightness(1.5); box-shadow: 0 0 20px rgba(255, 255, 255, 0.5); }
+            75% { filter: hue-rotate(270deg) saturate(150%) brightness(1.2); }
+            100% { filter: hue-rotate(360deg) saturate(100%) brightness(1); }
+        }
+        
+        .controls {
+            display: flex;
+            justify-content: center;
+            margin: 20px 0;
+            gap: 10px;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+        
+        .voice-indicator {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            padding: 10px 20px;
+            background: rgba(0, 0, 0, 0.7);
+            border-radius: 20px;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .voice-indicator.active {
+            display: flex;
+        }
+        
+        .voice-indicator.male {
+            border: 2px solid #0fbcf9;
+        }
+        
+        .voice-indicator.female {
+            border: 2px solid #e94560;
+        }
+        
+        .voice-wave {
+            width: 3px;
+            height: 20px;
+            background: white;
+            border-radius: 3px;
+            animation: wave 0.5s infinite ease-in-out;
+        }
+        
+        .voice-wave:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+        
+        .voice-wave:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+        
+        .voice-wave:nth-child(4) {
+            animation-delay: 0.3s;
+        }
+        
+        @keyframes wave {
+            0%, 100% { height: 10px; }
+            50% { height: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>RELATIONSHIP RULES 2026: RED FLAGS VS GREEN FLAGS</h1>
+        
+        <div class="controls">
+            <button class="btn" id="maleVoiceBtn">Lalaki Boses</button>
+            <button class="btn" id="femaleVoiceBtn">Babae Boses</button>
+            <button class="btn" id="stopVoiceBtn">Itigil ang Boses</button>
+        </div>
+        
+        <div class="table-container">
+            <div class="flags-table red-flags">
+                <h2>Maling Tao / Red Flags</h2>
+                <div class="flag-item" data-text="Hindi kita mahal monogamy">1. Hindi kita mahal monogamy</div>
+                <div class="flag-item" data-text="Bigamy equals Hindi kita mahal katangahan">2. Bigamy = Hindi kita mahal katangahan</div>
+                <div class="flag-item" data-text="Sirain ang trust nya">3. Sirain ang trust nya</div>
+                <div class="flag-item" data-text="Gawing tanga ang one is to one">4. Gawing tanga ang 1 is to 1.</div>
+                <div class="flag-item" data-text="Ex versus bago may third party na ex ko hayop ka">5. Ex vs bago may third party na ex ko hayop ka.</div>
+                <div class="flag-item" data-text="Seven years itch of marriage nauwi sa wala wag balikan ang ex mono at ex biga">6. 7 years itch of marriage nauwi sa wala wag balikan ang ex mono at ex biga.</div>
+                <div class="flag-item" data-text="Selos kamo hanap agad iba">7. Selos kamo hanap agad iba.</div>
+                <div class="flag-item" data-text="Iwan si ex hanap agad iba">8. Iwan si ex hanap agad iba</div>
+                <div class="flag-item" data-text="Divorce sa monogamy">9. divorce sa monogamy.</div>
+                <div class="flag-item" data-text="Annulment papers sa bigamy">10. annulment papers sa bigamy.</div>
+                <div class="flag-item" data-text="Pinagkalat may third party nayan">11. pinagkalat may third party nayan.</div>
+                <div class="flag-item" data-text="Binusted ka busted na kita">12. binusted ka busted na kita.</div>
+                <div class="flag-item" data-text="Egg cell naging ex cell nina third party">13. egg cell naging ex cell nina third party.</div>
+                <div class="flag-item" data-text="Mangalunya ka choice mo yun DNA tayo kung ex tatay ako copy paste hindi na kita mahal">14. mangalunya ka choice mo yun DNA tayo kung ex tatay ako copy paste hindi na kita mahal.</div>
+                <div class="flag-item" data-text="Ayaw ko na ng kasal gusto ko void marriage kung hindi ka faithful ex kinasal kay third party move on ka na">15. ayaw ko na ng kasal gusto ko void marriage kung hindi ka faithful ex kinasal kay third party move on ka na.</div>
+                <div class="flag-item" data-text="Mas tanga si ex monogamy at ex bigamy hindi makamove on">16. mas tanga si ex monogamy at ex bigamy hindi makamove on</div>
+            </div>
+            
+            <div class="flags-table green-flags">
+                <h2>Tamang Tao / Green Flags</h2>
+                <div class="flag-item" data-text="Mahal ko sila huwag ka stick sa one is to one maiwan ang isa marami masaya">1. Mahal ko sila huwag ka stick sa 1 is to 1 maiwan ang isa marami masaya.</div>
+                <div class="flag-item" data-text="Kalokohan lahatin mo na kung mahal nila ako samahan mo sila kasi hindi sila tanga. kung may tanga sila yung nang-iwan yung mga bago walang kasalanan">2. Kalokohan lahatin mo na kung mahal nila ako samahan mo sila kasi hindi sila tanga. kung may tanga sila yung nang-iwan yung mga bago walang kasalanan</div>
+                <div class="flag-item" data-text="Maraming trust sa kabila kasi lahat loyal at imbitado sila sa party kapag sila nagshare ako rin pantay share feelings ko sa kanila">3. Maraming trust sa kabila kasi lahat loyal at imbitado sila sa party kapag sila nagshare ako rin pantay share feelings ko sa kanila.</div>
+                <div class="flag-item" data-text="Walang kompetisyon at walang selosan lahat imbitado sa third party">4. Walang kompetisyon at walang selosan lahat imbitado sa third party.</div>
+                <div class="flag-item" data-text="Matuto mangalahati sa bago para kapag natauhan si ex ang gusto ni third party iwan si ex marami pang bagong darating">5. Matuto mangalahati sa bago para kapag natauhan si ex ang gusto ni third party iwan si ex marami pang bagong darating.</div>
+                <div class="flag-item" data-text="Bagong taon bagong ex sa loob ng ten years three thousand six hundred fifty na mga karelasyon ko kasama na ninety jowas in three month rule pati si polygamy, third party, third wheel, rebound, concubinage">6. Bagong taon bagong ex sa loob ng 10 years 3,650 na mga karelasyon ko kasama na 90 jowas in 3 month rule pati si polygamy, third party, third wheel, rebound, concubinage.</div>
+                <div class="flag-item" data-text="Kapag sya nakipagbreak makikipagbalikan ako sa polygamy doon masaya kasi marami sa one is to one iwan si ex focus sa mga bago">7. Kapag sya nakipagbreak makikipagbalikan ako sa polygamy doon masaya kasi marami sa 1 is to 1 iwan si ex focus sa mga bago.</div>
+                <div class="flag-item" data-text="Mahalin silang lahat polygamy rebound edi ok para wasakin feelings nina ex sa trash can">8. Mahalin silang lahat polygamy rebound edi ok para wasakin feelings nina ex sa trash can</div>
+                <div class="flag-item" data-text="Kung adultery sina ex monogamy, ex bigamy open relationship tayo para sa close relationship utak problema polygamy na tayo masaya kasi past ex marami pa naman dyan e">9. Kung adultery sina ex monogamy, ex bigamy open relationship tayo para sa close relationship utak problema polygamy na tayo masaya kasi past ex marami pa naman dyan e</div>
+                <div class="flag-item" data-text="Anong mahal kita kasi hindi makamove on mahal ko sila kaya huwag kang duwag">10. Anong mahal kita kasi hindi makamove on mahal ko sila kaya huwag kang duwag.</div>
+                <div class="flag-item" data-text="Hindi pinagkalat basta walang kasal lahat imbitado sa loob ng party">11. Hindi pinagkalat basta walang kasal lahat imbitado sa loob ng party.</div>
+                <div class="flag-item" data-text="Busted and isa lang focus na tayo sa lahat polygamy era panalo">12. busted and isa lang focus na tayo sa lahat polygamy era panalo.</div>
+                <div class="flag-item" data-text="Kapag yung A first love hindi nagwork hanggang sa z na huling pag-ibig lahatin mo na lahat ng mga baraha marami masaya kung yung iba nagbago at hindi ka mahal diretso impiyerno yung mga nang-iwan sa ere">13. kapag yung A first love hindi nagwork hanggang sa z na huling pag-ibig lahatin mo na lahat ng mga baraha marami masaya kung yung iba nagbago at hindi ka mahal diretso impiyerno yung mga nang-iwan sa ere.</div>
+                <div class="flag-item" data-text="Kung gusto mo makipagkaibigan sa ibang mga babae jowain mo na silang lahat para kapag may third party sumulpot sa mga ex natin atlis sila naging first love mo sila lang wala ng iba. Kasi kung hindi mo sila minahal at taken sa iba kasalanan mo nayun. anong one is to one mag-one is to many ka nalang">14. Kung gusto mo makipagkaibigan sa ibang mga babae jowain mo na silang lahat para kapag may third party sumulpot sa mga ex natin atlis sila naging first love mo sila lang wala ng iba. Kasi kung hindi mo sila minahal at taken sa iba kasalanan mo nayun. anong 1 is to 1 mag-1 is to many ka nalang.</div>
+                <div class="flag-item" data-text="Kasi kapag pinakasal mo pa ex mo na may third party hindi para sayo ang one is to one sa maraming karelasyon ka nalang ang mahalaga yung trust hindi rejection">15. Kasi kapag pinakasal mo pa ex mo na may third party hindi para sayo ang 1 is to 1 sa maraming karelasyon ka nalang ang mahalaga yung trust hindi rejection.</div>
+                <div class="flag-item" data-text="Hindi kita mahal impiyerno kasi mahal ko sila mapapatawad ko sila kasi langit yung pagmamahal nila sakin lahat ng yan hindi sa piling ng iba">16. Hindi kita mahal impiyerno kasi mahal ko sila mapapatawad ko sila kasi langit yung pagmamahal nila sakin lahat ng yan hindi sa piling ng iba</div>
+            </div>
+        </div>
+        
+        <div class="picture-gallery">
+            <div class="picture-item">
+                <img src="https://picsum.photos/seed/redflag1/400/400.jpg" alt="Red Flag 1">
+            </div>
+            <div class="picture-item">
+                <img src="https://picsum.photos/seed/greenflag1/400/400.jpg" alt="Green Flag 1">
+            </div>
+            <div class="picture-item">
+                <img src="https://picsum.photos/seed/relationship1/400/400.jpg" alt="Relationship 1">
+            </div>
+            <div class="picture-item">
+                <img src="https://picsum.photos/seed/love1/400/400.jpg" alt="Love 1">
+            </div>
+            <div class="picture-item">
+                <img src="https://picsum.photos/seed/trust1/400/400.jpg" alt="Trust 1">
+            </div>
+            <div class="picture-item">
+                <img src="https://picsum.photos/seed/heartbreak1/400/400.jpg" alt="Heartbreak 1">
+            </div>
+        </div>
+    </div>
+    
+    <div class="voice-indicator" id="voiceIndicator">
+        <div class="voice-wave"></div>
+        <div class="voice-wave"></div>
+        <div class="voice-wave"></div>
+        <div class="voice-wave"></div>
+        <span id="voiceText">Nagsasalita...</span>
+    </div>
+    
+    <script>
+        // Text-to-speech functionality
+        let currentVoice = null;
+        let maleVoice = null;
+        let femaleVoice = null;
+        let speechSynthesis = window.speechSynthesis;
+        
+        // Load voices
+        function loadVoices() {
+            const voices = speechSynthesis.getVoices();
+            
+            // Try to find Tagalog voices first
+            maleVoice = voices.find(voice => voice.lang.includes('tl') && voice.name.toLowerCase().includes('male')) || 
+                       voices.find(voice => voice.lang.includes('fil')) ||
+                       voices.find(voice => voice.lang.includes('en-US') && voice.name.toLowerCase().includes('male')) ||
+                       voices[0];
+                       
+            femaleVoice = voices.find(voice => voice.lang.includes('tl') && voice.name.toLowerCase().includes('female')) || 
+                         voices.find(voice => voice.lang.includes('fil')) ||
+                         voices.find(voice => voice.lang.includes('en-US') && voice.name.toLowerCase().includes('female')) ||
+                         voices[1];
+            
+            // Default to male voice
+            currentVoice = maleVoice;
+        }
+        
+        // Ensure voices are loaded
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+        
+        loadVoices();
+        
+        // Voice controls
+        document.getElementById('maleVoiceBtn').addEventListener('click', () => {
+            currentVoice = maleVoice;
+            showNotification('Lalaki Boses', 'male');
+        });
+        
+        document.getElementById('femaleVoiceBtn').addEventListener('click', () => {
+            currentVoice = femaleVoice;
+            showNotification('Babae Boses', 'female');
+        });
+        
+        document.getElementById('stopVoiceBtn').addEventListener('click', () => {
+            speechSynthesis.cancel();
+            hideNotification();
+        });
+        
+        // Function to speak text
+        function speakText(text) {
+            // Cancel any ongoing speech
+            speechSynthesis.cancel();
+            
+            // Create new utterance
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            // Set voice
+            if (currentVoice) {
+                utterance.voice = currentVoice;
+            }
+            
+            // Set language to Tagalog if available
+            utterance.lang = 'tl-PH';
+            
+            // Adjust rate and pitch
+            utterance.rate = 0.9;
+            utterance.pitch = 1.0;
+            
+            // Handle events
+            utterance.onstart = () => {
+                showNotification('Nagsasalita...', currentVoice === maleVoice ? 'male' : 'female');
+            };
+            
+            utterance.onend = () => {
+                hideNotification();
+            };
+            
+            utterance.onerror = (event) => {
+                console.error('Speech error:', event);
+                hideNotification();
+            };
+            
+            // Speak
+            speechSynthesis.speak(utterance);
+        }
+        
+        // Show voice indicator
+        function showNotification(text, gender) {
+            const indicator = document.getElementById('voiceIndicator');
+            const voiceText = document.getElementById('voiceText');
+            
+            indicator.className = 'voice-indicator active ' + gender;
+            voiceText.textContent = text;
+        }
+        
+        // Hide voice indicator
+        function hideNotification() {
+            const indicator = document.getElementById('voiceIndicator');
+            indicator.className = 'voice-indicator';
+        }
+        
+        // Add click event to flag items
+        document.querySelectorAll('.flag-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const text = item.getAttribute('data-text');
+                speakText(text);
+            });
+        });
+        
+        // Add click event to pictures
+        document.querySelectorAll('.picture-item').forEach((item, index) => {
+            item.addEventListener('click', () => {
+                let text = '';
+                if (index % 2 === 0) {
+                    text = 'Red flag number ' + (Math.floor(index/2) + 1) + '. Ito ay isang babala sa relasyon.';
+                } else {
+                    text = 'Green flag number ' + (Math.floor(index/2) + 1) + '. Ito ay isang magandang tanda sa relasyon.';
+                }
+                speakText(text);
+            });
+        });
+    </script>
+</body>
+</html>
